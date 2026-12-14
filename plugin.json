@@ -1,0 +1,46 @@
+{
+  "name": "Sitarz",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "Strz",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Sitarz",
+  "knobs": [
+    {
+      "parameter": 2,
+      "label": "Lead"
+    },
+    {
+      "parameter": 3,
+      "label": "Strings"
+    },
+    {
+      "parameter": 21,
+      "label": "Mix"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 4,
+      "label": "Buzz"
+    },
+    {
+      "parameter": 6,
+      "label": "Key"
+    },
+    {
+      "parameter": 8,
+      "label": "Decay"
+    }
+  ],
+  "file32": "VST/sitarz-arm32.so",
+  "file64": "VST/sitarz-arm64.so",
+  "description": "Electric sitar in the style of a polyphonic sitar-emulator pedal: every hit gets a plucked LEAD voice with a buzzing bridge that you can bend up with an expression pedal, and 13 SYMPATHETIC strings tuned to a KEY and SCALE (Major, Minor, Exotic plus Kafi, Yaman, Pentatonic and a Sa-Pa drone) ring along. DRY, LEAD and SYMPATHETIC levels, LEAD and SYMPATHETIC TIMBRE, DECAY, MODULATION (tanpura drift), Q, a DRONE footswitch that freezes the strings, ten preset slots, both expression jacks, the sympathetic out, plus Mix, Width and a BENT page of bends.",
+  "author": "GreasyCratez",
+  "url": "",
+  "license": "MIT"
+}

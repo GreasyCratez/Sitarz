@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "sitarz",
+  "kind": "effect",
+  "style": "pitch-vocal",
+  "family": "Mod",
+  "tags": [
+    "resonator",
+    "waveguide",
+    "strings",
+    "drone",
+    "freeze",
+    "scales",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "clap": [
+    "audio-effect",
+    "pitch-shifter",
+    "filter",
+    "distortion",
+    "stereo"
+  ],
+  "vst3": "Fx|Pitch Shift|Filter"
+}
