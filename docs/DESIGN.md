@@ -85,7 +85,39 @@ PC: about 4.3 % of one core (20 s of stereo in 0.86 s) with everything in, the s
 block on average. String tuning and modulation run at one step per 16 samples, the lead
 filter's coefficients one per 8, the pitch tracker every 10 ms and only while bending. Not measured on the MPC yet.
 
-## Face
+## Face (0.2.0, 2026-12-14: the 3D pedal)
+
+The user asked for the family's 3D style and for the face to follow the pedal Sitarz is modelled on. Route: handbook
+`references/pedal-3d-process.md`. Reference: a straight-on product photo (kept outside the repo in
+`briefs/Sitarz-ref/`, never shipped). `tools/face_geom.py` holds the positions measured off it,
+`tools/face_paint.py` paints the flat print, `tools/render_pedal.py` (Blender 5.1, optional) bakes
+`tools/chassis/pedal.png` and `anchors.json`, `tools/make_skin.py` draws the live parts and the deck.
+
+| Part | The real pedal | Ours |
+|---|---|---|
+| Enclosure | landscape die-cast box, white enamel, side jacks | the same proportions (5.75 x 4.75 in), white enamel with a clear coat, two jacks left, three right |
+| Field | pale green inside a maroon keyline, henna-style line art, a tag round the encoder | the same scheme; every paisley, rosette and vine drawn from code (seed 64) |
+| Knobs | five black knobs with a fine knurl and a white line, in a row; LEVELS and TIMBRE headings | the same five as lathe-turned geometry (44 flutes), live white pointers in the plate's perspective |
+| Encoder | a large smooth white knob (MODE / PRESET) | a white knob that is PRESET, with a maroon pointer (ours: the real one has none) |
+| Mode lamps | KEY / DCY / MOD under the encoder | left out; the tag carries PRESET |
+| Display | two red seven-segment digits | live: left digit KEY (C d E F G A b, the point lit for a sharp), right digit DECAY 0..9 |
+| Scale ladder | SHARP, MAJOR, MINOR, EXOTIC with amber lamps | our seven scales (no SHARP row: the display's point does that), one live amber lamp |
+| Wordmark | the product name in a maroon script with a tan shadow, a monument drawn behind it | "Sitarz" in our own broad-nib script, a peacock eye on the i; behind it a sitar with a record for its gourd |
+| Top of the tag | a sacred syllable | a peacock feather's eye |
+| Footswitches | two, hex nut, PRESET (hold: drone) and BYPASS | DRONE and BYPASS, the same hardware |
+| Lamps | green by the left switch, red STATUS | DRONE green, STATUS red (led_glow.py adds the halo) |
+| Maker's logo | bottom centre | the Greasy.wtf mark |
+
+Still different, on purpose or by limit: one word instead of two lines; the knurl is fine and barely reads at screen
+size; the ladder's lettering is about 7 px (the deck shows SCALE in full); the pedal's small PRESET lamp is left out.
+The deck: dark rosewood, black knurled knobs for levels and timbres, ivory knobs for what the white knob sets on the
+real pedal (KEY, SCALE, PRESET, DECAY). MORE has its own deck page with a notes card in the face's green.
+The reference photo was not saved as a file (only a screenshot for measuring), so `face_compare.py` was not run.
+
+Not seen on an MPC screen yet. The 12-frame KEY, 10-frame DECAY and 7-frame SCALE Image strips are bound to choice
+parameters; the desktop editor draws the right frame at the defaults, other values are unchecked.
+
+## Face (0.1.0, replaced)
 
 Drawn in `tools/make_skin.py`; the BENT board in `tools/bent_spec.py` with the family's `tools/bent_board.py`. Ours,
 not a copy of the pedal's panel:

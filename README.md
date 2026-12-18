@@ -8,15 +8,20 @@ freezes the strings into a tanpura bed, and MODULATION makes them drift and brea
 
 ![Sitarz, PEDAL page](docs/skin-preview/Sitarz%20-%20PEDAL%20(clean).png)
 
-The first screen is the pedal face: three level knobs (DRY, LEAD, SYMPATHETIC), two timbre knobs, KEY, SCALE, PRESET
-and DECAY, and two footswitches. Press PEDAL again for MORE: the settings the pedal keeps behind its MODE encoder
-and its jacks (MODULATION, Q, the bend range, both expression pedals, the sympathetic out, the preset save) plus our
-own LEVEL, MIX and WIDTH. The BENT page holds seven circuit bends.
+The first screen shows the pedal as a 3D object on the left and a control deck on the right. On the pedal: five
+knobs (LEVELS: DRY, LEAD, SYMPATHETIC; TIMBRE: LEAD, SYMPATHETIC), the white PRESET knob, a two-digit display (left
+digit the KEY, its point lit for a sharp; right digit the DECAY), a ladder of lamps for the SCALE, and the DRONE and
+BYPASS footswitches with a lamp each. The deck repeats every control with its name and value, one Q-Link bank per
+column. Press PEDAL again for MORE: the settings the pedal keeps behind its MODE encoder and its jacks (MODULATION,
+Q, the bend range, both expression pedals, the sympathetic out, the preset save) plus our own LEVEL, MIX and WIDTH.
+The BENT page holds seven circuit bends.
 
 Not affiliated with or endorsed by the makers of the original hardware.
 
-**Status:** 0.1.0 (2026-12-14): built and tested offline 2026-12-14 (DSP tests pass, validator 0 errors, host_sim
-PASS). Not installed on an MPC yet, not heard on one yet.
+**Status: EXPERIMENTAL (first public release, 0.2.0).** This is an unusual pedal and it has not been heard on an MPC by its maker: 
+it is tested on the computer only (DSP tests pass, validator 0 errors, host_sim PASS, desktop editor snapshot of every tab). 
+It may sound or behave differently than described, and the Q-Link layout may change. Please report what you hear 
+(see Contact). Identity (uid, parameter order) is fixed from this release on.
 
 ## Requirements
 
@@ -126,10 +131,13 @@ The pedal's DSP board after a circuit bender got to it (REV GC-64). Bend down = 
 
 ## Look
 
-Our own design, not the pedal's panel: a lacquered teak box with a brass inlay and paisley corners, brass, peacock-teal
-and bone knobs, KEY and PRESET values glowing amber like a pedal's display, and the wordmark "sitarz" in brass hanging
-from a headline bar the way Devanagari letters hang from theirs, with a peacock feather's eye for the dot of the i.
-Thirteen thin strings run behind it. Details in `docs/DESIGN.md`.
+Laid out like the sitar pedal Sitarz is modelled on, drawn and modelled from scratch: a landscape white-enamel box,
+a pale green field of henna line art inside a maroon keyline, five black knurled knobs, a white knob in a maroon tag,
+a red two-digit display, a ladder of scale lamps, two hex-nut footswitches. Ours: every stroke of the henna (paisleys,
+rosettes and vines from code), the script wordmark "Sitarz" written with a broad-nib pen from our own letter paths
+(a peacock feather's eye for the dot of the i), the sitar lying behind the word with a record for its gourd, and the
+Greasy.wtf mark. The pedal is a path-traced render of our own Blender model (`tools/render_pedal.py`, print from
+`tools/face_paint.py`); the control deck is dark rosewood with the Q-Link columns. No maker's name, logo or artwork.
 
 ## Contact
 
@@ -147,4 +155,7 @@ was used as a reference only.
 
 ## Changes
 
-* **0.1.0** (2026-12-14): first build, not released yet.
+* **0.2.0** (2026-12-18): first public release, marked Experimental (not device-tested). Skin:  The pedal as a 3D object with live knob pointers, a working KEY / DECAY display
+  and SCALE ladder; a control deck with the Q-Link columns (MORE now has its own deck page). Sound, parameters and
+  Q-Link assignments unchanged (`Q-Links.json` is byte-identical to 0.1.0).
+* **0.1.0** (2026-12-14): first build, never released.

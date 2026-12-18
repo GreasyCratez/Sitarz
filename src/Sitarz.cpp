@@ -91,7 +91,7 @@ public:
         addPrograms();
         engine_.prepare(48000.0f);   // coefficients ready even if a host skipped prepare(); redone on the audio thread
         for (int i = 0; i < kNumParams; ++i) { eff_[i].store(getNormalised(i)); held_[i].store(false); }
-        for (auto& sl : slots_) { sl.valid.store(false); for (auto& v : sl.v) v.store(0.0f); }
+        for (int k = 0; k < kSlots; ++k) loadFactorySlot(k);   // slots 1..9 and X start filled, like a pedal with presets
     }
 
     void prepare(double sampleRate, int /*maxBlockSize*/) override
@@ -314,8 +314,11 @@ private:
     {
         engine_.reset();
         lastSave_ = getNormalised(kSave);
-        lastPreset_ = std::clamp(getInt(kPreset), 0, kSlots);
-        for (int i = 0; i < kNumParams; ++i) { held_[i].store(false); eff_[i].store(getNormalised(i)); }
+        // A reset (transport, load, sample-rate change) must not unload a recalled slot: the held values and the
+        // selector stay as they are. A slot already selected when the first block runs is recalled by
+        // updatePresetHold, because lastPreset_ starts at W.
+        for (int i = 0; i < kNumParams; ++i)
+            if (!held_[i].load()) eff_[i].store(getNormalised(i));
     }
 
     void applyStaged()
@@ -324,6 +327,7 @@ private:
         {
             for (int i = 0; i < kNumParams; ++i) slots_[k].v[i].store(staged_.v[k][i]);
             slots_[k].valid.store(staged_.valid[k]);
+            if (!staged_.valid[k]) loadFactorySlot(k);   // an older project that never saved this slot: the factory sound
         }
         for (int i = 0; i < kNumParams; ++i)
         {
@@ -331,6 +335,19 @@ private:
             held_[i].store(hold);
             if (hold) { eff_[i].store(staged_.heldV[i]); heldAt_[i] = getNormalised(i); }
         }
+        lastPreset_ = std::clamp(getInt(kPreset), 0, kSlots);   // the restored hold stands; do not recall over it
+    }
+
+    // Slot k (0 = preset 1 .. 9 = X) holds factory program k + 1 (Soul Sitar .. Glass Harp) until the user SAVEs over it.
+    // Only what a preset stores is kept (inPreset); the rest of the program is left to the knobs.
+    void loadFactorySlot(int k)
+    {
+        const auto& list = programs();
+        const size_t pi = std::min((size_t)k + 1, list.size() - 1);
+        const std::vector<float> pv = programValues(list[pi]);
+        for (int i = 0; i < kNumParams; ++i)
+            slots_[k].v[i].store(inPreset(i) ? param(i).toNormalised(pv[(size_t)i]) : 0.0f);
+        slots_[k].valid.store(true);
     }
 
     // ----- factory programs (src/sitar_programs.h, shared with the tests) ---------------------------------------

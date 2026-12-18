@@ -10,7 +10,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
 SDK = os.path.abspath(os.environ.get("MPC_SDK") or os.path.join(PROJ, "..", ".."))
-TESTS = ["dsp_test"]   # tests/<name>.cpp, each built against src/ and run with no arguments
+TESTS = ["dsp_test", "preset_test"]   # tests/<name>.cpp, each built against src/ and run with no arguments
 
 
 def compiler():
@@ -28,7 +28,7 @@ def main():
     for name in TESTS:
         exe = os.path.join(PROJ, "build", name + (".exe" if os.name == "nt" else ""))
         subprocess.check_call(cxx + ["-std=c++17", "-O2", "-Wall", "-Wextra", "-Wshadow", "-Werror",
-                                     "-I" + os.path.join(PROJ, "src"), os.path.join(PROJ, "tests", name + ".cpp"),
+                                     "-I" + os.path.join(PROJ, "src"), "-I" + os.path.join(SDK, "framework"), os.path.join(PROJ, "tests", name + ".cpp"),
                                      "-o", exe])
         r = subprocess.call([exe])
         if r:
