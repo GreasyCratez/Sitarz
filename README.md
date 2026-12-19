@@ -18,10 +18,9 @@ The BENT page holds seven circuit bends.
 
 Not affiliated with or endorsed by the makers of the original hardware.
 
-**Status: EXPERIMENTAL (first public release, 0.2.0).** This is an unusual pedal and it has not been heard on an MPC by its maker: 
-it is tested on the computer only (DSP tests pass, validator 0 errors, host_sim PASS, desktop editor snapshot of every tab). 
-It may sound or behave differently than described, and the Q-Link layout may change. Please report what you hear 
-(see Contact). Identity (uid, parameter order) is fixed from this release on.
+**Status: 0.2.0, first public release.** Tested on the MPC Key 61 (MPC OS 3.11.0.12, see `tested.json`) and on the computer
+(DSP tests pass, validator 0 errors, host_sim PASS, desktop editor snapshot of every tab). Not tested on other MPC models
+or on the MPC Sample. Please report what you hear (see Contact). Identity (uid, parameter order) is fixed from this release on.
 
 ## Requirements
 
@@ -155,7 +154,7 @@ was used as a reference only.
 
 ## Changes
 
-* **0.2.0** (2026-12-18): first public release, marked Experimental (not device-tested). Skin:  The pedal as a 3D object with live knob pointers, a working KEY / DECAY display
+* **0.2.0** (2026-12-18): first public release. Skin:  The pedal as a 3D object with live knob pointers, a working KEY / DECAY display
   and SCALE ladder; a control deck with the Q-Link columns (MORE now has its own deck page). Sound, parameters and
   Q-Link assignments unchanged (`Q-Links.json` is byte-identical to 0.1.0).
 * **0.1.0** (2026-12-14): first build, never released.
