@@ -117,6 +117,12 @@ The reference photo was not saved as a file (only a screenshot for measuring), s
 Not seen on an MPC screen yet. The 12-frame KEY, 10-frame DECAY and 7-frame SCALE Image strips are bound to choice
 parameters; the desktop editor draws the right frame at the defaults, other values are unchecked.
 
+## Desk and margins (0.2.1, 2026-12-31)
+
+Both pedal pages lie on the butcher-block desk (handbook `references/desk-and-margins.md`). The pedal is at 95 %
+(camera 29.6 -> 31.2 in); the deck is placed from the plate's right edge, under the pedal plate in drawing order. Face
+knob cells are 76 px (were 84) so neighbours do not overlap at the smaller size. BENT is unchanged.
+
 ## Face (0.1.0, replaced)
 
 Drawn in `tools/make_skin.py`; the BENT board in `tools/bent_spec.py` with the family's `tools/bent_board.py`. Ours,
